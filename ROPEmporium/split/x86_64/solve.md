@@ -40,15 +40,8 @@ Our goal is to print the flag to the terminal but we don't have something like `
 There is challenge instruction that stated about string "/bin/cat flag.txt" exist in binary so I use `string` and got this.
 ```
 └─$ strings split
-[]A\A]A^A_
-split by ROP Emporium
-x86_64
-Exiting
-Contriving a reason to ask user for data...
-Thank you!
-/bin/ls
-;*3$"
-**/bin/cat flag.txt**
+...
+/bin/cat flag.txt
 ```
 But we need the address where that string was store. The most likely place this string should exist is under `.data` because this segment store the static string.
 

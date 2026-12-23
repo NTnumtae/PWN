@@ -226,3 +226,8 @@ __marimo__/
 ROPEmporium/callme/x86_64/callme
 ROPEmporium/callme/x86_64/encrypted_flag.dat
 ROPEmporium/callme/x86_64/key*
+
+# ROPEmporium/callme/x86_64
+ROPEmporium/callme/x86/callme32
+ROPEmporium/callme/x86/encrypted_flag.dat
+ROPEmporium/callme/x86/key*

@@ -95,7 +95,7 @@ Note: All of this address was fixed because of `No PIE`
 
 Let's construct the exploit script and run it. After payload was injected, the stack looks like this.
 
-![stack](./images/stack_split_64.jpg)
+![stack](./images/stack.jpg)
 
 Here is the result.
 

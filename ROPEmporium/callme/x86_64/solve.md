@@ -54,6 +54,8 @@ From the challenge instruction, it said that we have to call the function `calle
 Our goal is to set `rdi=0xdeadbeefdeadbeef` `rsi=0xcafebabecafebabe` `rdx=0xcafebabecafebabe` using pop gadget and call function.
 Note: We have to set these three register value first before call function each time because after it execute some function these value might be changed.
 
-After running the python script we got the flag.
+Here is a stack after send payload and after running the python script we got the flag.
+
+![stack](./images/stack.jpg)
 
 ![result](./images/result.png)

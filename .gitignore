@@ -233,4 +233,4 @@ ROPEmporium/callme/x86/encrypted_flag.dat
 ROPEmporium/callme/x86/key*
 
 # ROPEmporium/write4/x86_64
-ROPEmporium/write4/write4
+ROPEmporium/write4/x86_64/write4

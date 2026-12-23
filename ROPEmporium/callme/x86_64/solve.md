@@ -49,10 +49,10 @@ callme: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked,
 ```
 
 ## Exploit
-From the challenge instruction, it said that we have to call the function `calleme_one`->`callme_two`->`callme_three` respectively with the argument `0xdeadbeefdeadbeef` `0xcafebabecafebabe` `0xd00df00dd00df00d` as first, second, third argument.
+From the challenge instruction, it said that we have to call the function `calleme_one`, `callme_two` and `callme_three` in order with the argument `0xdeadbeefdeadbeef` `0xcafebabecafebabe` `0xd00df00dd00df00d` as first, second and third argument.
 
-Our goal is to set `rdi=0xdeadbeefdeadbeef` `rsi=0xcafebabecafebabe` `rdx=0xcafebabecafebabe` using pop gadget and call function.
-Note: We have to set these three register value first before call function each time because after it execute some function these value might be changed.
+Our goal is to set `rdi=0xdeadbeefdeadbeef` `rsi=0xcafebabecafebabe` `rdx=0xcafebabecafebabe` according to x86_64 calling convention using pop gadget and call function.
+Note: We have to set these three register value first before call each function. Because after it execute some function, these value might be changed.
 
 Here is a stack after send payload and after running the python script we got the flag.
 

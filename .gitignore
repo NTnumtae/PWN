@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ROPEmporium/callme/x86_64
+./ROPEmporium/callme/x86_64/callme
+./ROPEmporium/callme/x86_64/encrypted_flag.dat
+./ROPEmporium/callme/x86_64/key*

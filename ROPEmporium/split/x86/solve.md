@@ -58,6 +58,9 @@ Now we already know the important component:
 
 ## Exploit
 We have to set the address of strings `/bin/cat flat.txt` as an argument for system.
+Here is how stack looks like after send payload.
+
+![result](./images/stack.jpg)
 
 The result is as follow:
 

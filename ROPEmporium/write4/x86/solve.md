@@ -75,4 +75,4 @@ After our payload was execute, here is the result.
 
 Result
 
-![result](./imags/result.png)
+![result](./images/result.png)

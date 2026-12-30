@@ -225,23 +225,35 @@ __marimo__/
 *flag.txt
 *.zip
 *.gdb_history
+*.dat
 
-# ROPEmporium/callme
-# /x86_64
+# ret2win
+ROPEmporium/ret2win/x86_64/ret2win
+ROPEmporium/ret2win/x86/ret2win32
+
+# split
+ROPEmporium/split/x86_64/split
+ROPEmporium/split/x86/split32
+
+# callme
 ROPEmporium/callme/x86_64/callme
-ROPEmporium/callme/x86_64/encrypted_flag.dat
-ROPEmporium/callme/x86_64/key*
-# /x86
 ROPEmporium/callme/x86/callme32
-ROPEmporium/callme/x86/encrypted_flag.dat
-ROPEmporium/callme/x86/key*
 
-# ROPEmporium/write4
-# /x86_64
+# write4
 ROPEmporium/write4/x86_64/write4
-# /x86
 ROPEmporium/write4/x86/write432
 
-# ROPEmporium/badchars
-# /x86_64
+# badchars
 ROPEmporium/badchars/x86_64/badchars
+ROPEmporium/badchars/x86/badchars32
+
+# fluff
+ROPEmporium/fluff/x86_64/fluff
+ROPEmporium/fluff/x86/fluff32
+
+# pivot
+ROPEmporium/pivot/x86_64/pivot
+ROPEmporium/pivot/x86/pivot32
+
+# ret2csu
+ROPEmporium/ret2csu/ret2csu

@@ -30,7 +30,7 @@ badchars are: 'x', 'g', 'a', '.'
 ![main](./images/main.png)
 
 Let's see how `pwnme` can prevent the `flag.txt` string if we send it as-is in our payload like `write4` challenge. Decompiled the given libc using `ghidra` again.
-After read input into buffer, it checked whether if read data contains `x`, `g`, `a`, `.` or not. If it contains, the character in that position will be changed to `-0x15`.
+After read input into buffer, it checked whether if read data contains `x`, `g`, `a`, `.` or not. If it contains, the character in that position will be changed to `-0x15` or `\xeb`.
 
 ![pwnme](./images/pwnme.png)
 

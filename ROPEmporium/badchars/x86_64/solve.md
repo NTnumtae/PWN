@@ -9,7 +9,22 @@ x86_64
 badchars are: 'x', 'g', 'a', '.'
 > 
 ```
-
+- `file` 
+```
+└─$ file ../x86_64/badchars 
+../x86_64/badchars: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=6c79e265b17cf6845beca7e17d6d8ac2ecb27556, not stripped
+```
+- `pwn checksec`
+```
+└─$ pwn checksec ./badchars 
+    Arch:       amd64-64-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found   # Able to perform buffer overflow without without canary leak need.
+    NX:         NX enabled        # Can not execute program on the stack.
+    PIE:        No PIE (0x400000) # Binary address was not change.
+    RUNPATH:    b'.'
+    Stripped:   No
+```
 - `ghidra` to decompiled `badchars`. `main` called `pwnme`. `pwnme` and `print_file` was imported from given libc.
 
 ![main](./images/main.png)

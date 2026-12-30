@@ -222,15 +222,26 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# ROPEmporium/callme/x86_64
+*flag.txt
+*.zip
+*.gdb_history
+
+# ROPEmporium/callme
+# /x86_64
 ROPEmporium/callme/x86_64/callme
 ROPEmporium/callme/x86_64/encrypted_flag.dat
 ROPEmporium/callme/x86_64/key*
-
-# ROPEmporium/callme/x86_64
+# /x86
 ROPEmporium/callme/x86/callme32
 ROPEmporium/callme/x86/encrypted_flag.dat
 ROPEmporium/callme/x86/key*
 
-# ROPEmporium/write4/x86_64
+# ROPEmporium/write4
+# /x86_64
 ROPEmporium/write4/x86_64/write4
+# /x86
+ROPEmporium/write4/x86/write432
+
+# ROPEmporium/badchars
+# /x86_64
+ROPEmporium/write4/x86_64/badchars

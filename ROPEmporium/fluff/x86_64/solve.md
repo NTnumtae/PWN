@@ -23,7 +23,7 @@ fluff: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, 
     RUNPATH:    b'.'
     Stripped:   No
 ```
-Like the previous challenge `write4` and `badchars`, this challenge need us to write the `flag.txt` string and called `print_file` with that string address as a first argument. But in this challenge we not have the explicit write instruction `mov` to do that any more. How can we do?
+Like the previous challenge `write4` and `badchars`, this challenge need us to write the `"flag.txt"` string and called `print_file` with that string address as a first argument. But in this challenge we not have the explicit write instruction `mov` to do that any more. How can we do?
 
 Let's see some new instructions using objdump.
 - `objdump` shows us that we have `print_file` at plt because `<usefulFunction>` call it like before. The interesting things are we were given 3 new instructions.
@@ -71,6 +71,7 @@ bextr rax, rcx, rdx
 ; rax: 0000000000000000000000000000000000000000000000000000101110010111 = 0xb97
 ```
 This can be represented in math notation: rax = (rcx>>0xLL)&0xFFF...
+
 ref: https://stackoverflow.com/questions/70208751/how-does-the-bextr-instruction-in-x86-work
 
 **stos**
@@ -112,7 +113,7 @@ Note: I've try to done this one character at a time but it not worked because th
 
 ![pwnme](./images/pwnme.png)
 
-So I do this instead:
+So I do this instead to reduce the payload length:
 1. Write `flag.`=> `bss: "flag."`
 2. Write `ttt` => `bss: "flag.ttt"`
 3. Fix the middle `t` to `x` => `bss: "flag.txt"` 

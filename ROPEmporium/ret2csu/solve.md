@@ -32,7 +32,7 @@ ret2csu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked
 0000000000400510 <ret2win@plt>:
 ```
 ## Exploit
-To call `ret2win` with to get the flag, we have to set the correct value to `rdi`, `rsi` and `rdx`. But the `ROPgadget` doesn't show any gadget to do `rdx` directly because this binary doesn't have.
+To call `ret2win` to get the flag, we have to set the correct value for `rdi`, `rsi` and `rdx`. But the `ROPgadget` doesn't show any gadget to set `rdx` directly because this binary doesn't have.
 
 To complete this, we have to use some of instructions from `<__libc_csu_init>` shows below.
 
@@ -64,9 +64,9 @@ From these gadgets we can set `rdx` and `rsi` to the value we need but not for `
 0x00000000004006a3 : pop rdi ; ret
 ```
 
-After we do buffer overflow, we have do:
+After we do buffer overflow, we have to do:
 1. Return to `pop_chain`. 
-- Set `rbx = 0` and `rbp = 1` not to loop it.
+- Set `rbx = 0` and `rbp = 1` not to loop it when `cmp rbp, rbx`.
 - `r15 =  0xd00df00dd00df00d`, `r14 = 0xcafebabecafebabe` for the next `mov` step.
 - `r12+rbx*8` to the address contains valid function address. Fortunately, there is the the address contains the address of `<_fini>`.
 
@@ -78,7 +78,7 @@ After we do buffer overflow, we have do:
 ```
 2. Return to `mov_stuff`.
 - To set `rdx = 0xd00df00dd00df00d` and `rbx = 0xcafebabecafebabe`.
-- Call `<_fini>`
+- Call `<_fini>` (valid function called).
 - Execute instruction all the way until `ret`
 3. Return to `pop_rdi` to set `rdi = 0xdeadbeefdeadbeef`.
 4. Call `ret2win`.

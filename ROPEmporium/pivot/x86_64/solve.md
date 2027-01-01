@@ -85,7 +85,14 @@ Now, inspect the binary using objdump.
   4009c7:       c3                      ret
 ```
 
-- The challenge instruction also said that in the given libc there is `ret2win` function for printing the flag.
+- The challenge instruction also said that in the given libc there is `ret2win` function for printing the flag. Here is the function offset.
+```
+└─$ readelf -sW ./libpivot.so | grep "ret2win"
+    18: 0000000000000a81   146 FUNC    GLOBAL DEFAULT   12 ret2win
+
+└─$ readelf -sW ./libpivot.so | grep "foothold_function"
+    10: 000000000000096a    19 FUNC    GLOBAL DEFAULT   12 foothold_function
+```
 
 ## Exploit
 The goal is to call `ret2win` in libc, but we don't have `ret2win@plt` to call it directly. Then how can we reach that function.

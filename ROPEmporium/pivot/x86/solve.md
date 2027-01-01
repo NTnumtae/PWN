@@ -47,6 +47,8 @@ First, let's take a look at function in `./pivot32`
 - `read(0, param_1, 0x100)` with size of `0x100` and place the data to that address.
 - `read(0, local_2c, 0x38)` with size of `0x38` and place the data to local buffer.
 
+![pwnme](./images/pwnme.png)
+
 Let's take a look at interesting component using objdump.
 - `objdump` show us a `foothold_function@plt` because it was called by `<uselessFunction>` but it was not executed in the normal execution so the got entry of this function would store the address of plt stub instead of real function address in libc.
 
